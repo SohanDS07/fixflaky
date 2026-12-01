@@ -1,0 +1,15 @@
+[package]
+name = "flake-report"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+description = "Markdown and self-contained SVG PR summary card generator for flake-anything"
+
+[dependencies]
+serde.workspace = true
+flake-core = { version = "0.1.0", path = "../flake-core" }

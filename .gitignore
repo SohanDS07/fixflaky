@@ -1,0 +1,9 @@
+/target
+.flake-anything/
+_validation_spike/
+/flake-report.svg
+*.zip
+DEPLOY_FROM_PERSONAL_LAPTOP.md
+node_modules/
+__pycache__/
+.pytest_cache/

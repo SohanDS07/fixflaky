@@ -1,0 +1,27 @@
+{
+  "name": "flake-anything",
+  "version": "0.1.0",
+  "description": "Zero-config, local-first flaky test reproducer and AI agent anti-cheat proof gate",
+  "license": "MIT",
+  "bin": {
+    "flake-anything": "bin/flake-anything.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "flaky-tests",
+    "testing",
+    "mcp",
+    "ai-agents",
+    "vitest",
+    "jest",
+    "pytest",
+    "playwright"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything.git"
+  },
+  "homepage": "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything#readme"
+}
