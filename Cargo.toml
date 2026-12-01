@@ -12,8 +12,8 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything"
-homepage = "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything"
+repository = "https://github.com/SohanDS07/fixflaky"
+homepage = "https://github.com/SohanDS07/fixflaky"
 keywords = ["flaky-tests", "testing", "mcp", "ai-agents", "cli"]
 categories = ["command-line-utilities", "development-tools::testing"]
 

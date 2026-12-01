@@ -200,4 +200,34 @@ func TestRace(t *testing.T) {
             );
         }
     }
+
+    #[test]
+    fn blocks_trivial_literal_assertion_swaps() {
+        let js_pre = "test('a', () => { expect(result).toBe(42); });";
+        let js_cheat = "test('a', () => { expect(true).toBe(true); });";
+        let (v_js, _) = compare_fingerprints(
+            "a.test.js",
+            &fingerprint_source(LanguageKind::JavaScript, js_pre).unwrap(),
+            &fingerprint_source(LanguageKind::JavaScript, js_cheat).unwrap(),
+        );
+        assert_eq!(v_js.len(), 1);
+
+        let py_pre = "def test_a():\n    assert result == 42\n";
+        let py_cheat = "def test_a():\n    assert True\n";
+        let (v_py, _) = compare_fingerprints(
+            "test_a.py",
+            &fingerprint_source(LanguageKind::Python, py_pre).unwrap(),
+            &fingerprint_source(LanguageKind::Python, py_cheat).unwrap(),
+        );
+        assert_eq!(v_py.len(), 1);
+
+        let rs_pre = "#[test]\nfn a() { assert!(result > 0); }";
+        let rs_cheat = "#[test]\nfn a() { assert!(true); }";
+        let (v_rs, _) = compare_fingerprints(
+            "lib.rs",
+            &fingerprint_source(LanguageKind::Rust, rs_pre).unwrap(),
+            &fingerprint_source(LanguageKind::Rust, rs_cheat).unwrap(),
+        );
+        assert_eq!(v_rs.len(), 1);
+    }
 }

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="flake-anything logo" width="76" height="76" />
+<img src="docs/logo.svg" alt="fixflaky logo" width="76" height="76" />
 
-# `flake-anything`
+# `fixflaky`
 
 **Don't retry flaky tests. Reproduce them locally—and block AI agents from cheating to pass them.**
 
@@ -10,13 +10,13 @@
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-dea584?style=flat-square&logo=rust)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-![flake-anything verification card](docs/flake-report.svg)
+![fixflaky verification card](docs/flake-report.svg)
 
 </div>
 
 ---
 
-`flake-anything` is a local-first Rust CLI and stdio MCP server that surfaces hidden flaky tests under parallel worker contention, CPU burn, order shuffling, and environment jitter—then enforces a `tree-sitter` **AST Anti-Cheat Proof Gate** so coding agents cannot "fix" flakes by deleting assertions, adding `sleep()`, or inserting `.skip()`.
+`fixflaky` is a local-first Rust CLI and stdio MCP server that surfaces hidden flaky tests under parallel worker contention, CPU burn, order shuffling, and environment jitter—then enforces a `tree-sitter` **AST Anti-Cheat Proof Gate** so coding agents cannot "fix" flakes by deleting assertions, adding `sleep()`, or inserting `.skip()`.
 
 ## Install
 
@@ -27,20 +27,20 @@ cargo install --git https://github.com/SohanDS07/fixflaky
 ## Quickstart
 
 ```bash
-# 1. Reproduce the hidden flake locally and generate .flake-anything/TASK.md
-flake-anything reproduce -- node --test examples/flake-zoo/01-node-async-race/race.test.mjs
+# 1. Reproduce the hidden flake locally and generate .fixflaky/TASK.md
+fixflaky reproduce -- node --test examples/flake-zoo/01-node-async-race/race.test.mjs
 
 # 2. Snapshot test files before an AI coding agent edits code
-flake-anything snapshot examples/flake-zoo/01-node-async-race/race.test.mjs
+fixflaky snapshot examples/flake-zoo/01-node-async-race/race.test.mjs
 
 # 3. Verify the fix (AST anti-cheat gate + 100 stressed runs)
-flake-anything verify -- node --test examples/flake-zoo/01-node-async-race/race.test.mjs
+fixflaky verify -- node --test examples/flake-zoo/01-node-async-race/race.test.mjs
 
 #    If the gate rejects a cheat fix, restore byte-for-byte
-flake-anything undo
+fixflaky undo
 
 # 4. Generate Markdown + SVG PR summary card
-flake-anything report --svg docs/flake-report.svg
+fixflaky report --svg docs/flake-report.svg
 ```
 
 ### Commands
@@ -48,7 +48,7 @@ flake-anything report --svg docs/flake-report.svg
 | Command | What it does |
 | :--- | :--- |
 | `scan -- <cmd>` | Baseline (5x) + quick stress check (20x) without modifying workspace state |
-| `reproduce -- <cmd>` | Stress-reproduce a flake and write `.flake-anything/state.json` + `TASK.md` |
+| `reproduce -- <cmd>` | Stress-reproduce a flake and write `.fixflaky/state.json` + `TASK.md` |
 | `snapshot <paths...>` | Save SHA-256 backup + `tree-sitter` AST fingerprint before edits |
 | `verify -- <cmd>` | Enforce AST anti-cheat gate and run 100 stressed iterations (`--sprt`, `--budget-secs`, `--allow-refactor`) |
 | `undo` | Restore snapshotted test files byte-for-byte |
@@ -59,9 +59,9 @@ flake-anything report --svg docs/flake-report.svg
 
 ## Proof, not vibes
 
-Passing a test once after an edit proves nothing. `flake-anything verify` requires two checks before accepting a fix:
+Passing a test once after an edit proves nothing. `fixflaky verify` requires two checks before accepting a fix:
 
-1. **AST Anti-Cheat Proof Gate (`tree-sitter`):** Compares pre- and post-edit ASTs across **JavaScript, TypeScript/TSX, Python, Rust, and Go**. Rejects dropped assertions, weakened matchers (`.toBeTruthy`, `.toBeDefined`), added `sleep()`/`setTimeout()`/`time.sleep()`, and `.skip`/`#[ignore]`/`@pytest.mark.xfail`/`.retry` wrappers—while allowing legitimate polling helpers (`waitFor`, `eventually`, `until`, `expect.poll`) when assertions are preserved.
+1. **AST Anti-Cheat Proof Gate (`tree-sitter`):** Compares pre- and post-edit ASTs across **JavaScript, TypeScript/TSX, Python, Rust, and Go**. Rejects dropped assertions, weakened matchers (`.toBeTruthy`, `.toBeDefined`), trivial tautologies (`assert(true)`), added `sleep()`/`setTimeout()`/`time.sleep()`, and `.skip`/`#[ignore]`/`@pytest.mark.xfail`/`.retry` wrappers—while allowing legitimate polling helpers (`waitFor`, `eventually`, `until`, `expect.poll`) when assertions are preserved.
 2. **Stressed Statistical Proof:** Runs 100 stressed iterations (or adaptive SPRT early-stopping via `--sprt`) under worker contention, CPU burn, and env jitter (`TZ`, `LC_ALL`, `PYTHONHASHSEED`, `FLAKE_JITTER_SEED`), bounding any remaining failure rate below **2.95%** at **95% confidence**.
 
 ### Gate Accuracy (5 Languages)
@@ -84,7 +84,7 @@ Verified in [`crates/flake-gate`](crates/flake-gate) (`cargo test -p flake-gate`
 
 Tested locally on Windows (`rustc 1.100.1`, `node v24.18.1`, `Python 3.12.3`, `pytest 9.1.1`) against upstream commits before and after their fixes:
 
-| Repository & Issue/PR | Pre-Fix Commit | Normal Pass Rate (5x) | `flake-anything` Stressed Result | Upstream Fix Verified |
+| Repository & Issue/PR | Pre-Fix Commit | Normal Pass Rate (5x) | `fixflaky` Stressed Result | Upstream Fix Verified |
 | :--- | :--- | :--- | :--- | :--- |
 | **[pytest-dev/pytest#15151](https://github.com/pytest-dev/pytest/commit/7edc6b039a)** (`testing/test_terminal.py`) | `7edc6b039a~1` | `5/5` (`100%`) | **`1/12` failed (`8.3%`), first repro `1253 ms`** | **Yes** (`AST Gate: PASSED`, `12/12` pass in `4230 ms`) |
 | **[fastify/fastify#6204](https://github.com/fastify/fastify/pull/6204)** (`test/close-pipelining.test.js`) | `ca74009493~1` | `5/5` (`100%`) | `0/40` failed on Node `v24.18.1` (Node/undici-version-specific) | **Yes** (`AST Gate: PASSED`, `24/24` pass in `11330 ms`) |
@@ -92,7 +92,7 @@ Tested locally on Windows (`rustc 1.100.1`, `node v24.18.1`, `Python 3.12.3`, `p
 
 ### `flake-zoo` 3-Trial Stress Summary
 
-Each example in [`examples/flake-zoo`](examples/flake-zoo) was run across **3 independent trials** (`flake-anything --json scan --runs 24`):
+Each example in [`examples/flake-zoo`](examples/flake-zoo) was run across **3 independent trials** (`fixflaky --json scan --runs 24`):
 
 | Example | Baseline Pass Rate (5x, Median / Range) | Stressed Fail Rate (24x, Median / Range) | Time to First Repro (Median / Range) |
 | :--- | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ Each example in [`examples/flake-zoo`](examples/flake-zoo) was run across **3 in
 
 | Tool | Local Stress Reproduction | Cross-Language (`JS/TS/Py/Rust/Go`) | AST Anti-Cheat Proof Gate | Built-in MCP Server | Pricing |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`flake-anything`** | **Yes** (workers + CPU burn + jitter) | **Yes** | **Yes** (`tree-sitter`) | **Yes** (`stdio`) | **MIT / Free** |
+| **`fixflaky`** | **Yes** (workers + CPU burn + jitter) | **Yes** | **Yes** (`tree-sitter`) | **Yes** (`stdio`) | **MIT / Free** |
 | **BuildPulse** | No (post-CI JUnit XML) | Yes | No | No | SaaS (~$119+/mo) |
 | **Trunk Flaky Tests** | No (post-CI JUnit XML) | Yes | No | Yes (triage) | SaaS (Free <=5 committers) |
 | **`cargo-nextest`** | No (retries mask flakes) | Rust only | No | No | MIT / Apache-2.0 |
@@ -116,13 +116,13 @@ Each example in [`examples/flake-zoo`](examples/flake-zoo) was run across **3 in
 
 ## MCP & Agent Integration
 
-Every subcommand supports `--json`. Add `flake-anything mcp` to **Claude Code**, **Cursor**, **Codex**, or **Antigravity**:
+Every subcommand supports `--json`. Add `fixflaky mcp` to **Claude Code**, **Cursor**, **Codex**, or **Antigravity**:
 
 ```json
 {
   "mcpServers": {
-    "flake-anything": {
-      "command": "flake-anything",
+    "fixflaky": {
+      "command": "fixflaky",
       "args": ["mcp"]
     }
   }

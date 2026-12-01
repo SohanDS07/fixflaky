@@ -19,7 +19,7 @@ pub struct SnapshotManifest {
 }
 
 fn snapshots_dir(root: &Path) -> PathBuf {
-    root.join(".flake-anything").join("snapshots")
+    root.join(".fixflaky").join("snapshots")
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
@@ -75,7 +75,7 @@ pub fn create_snapshot(root: &Path, paths: &[PathBuf]) -> Result<SnapshotManifes
 pub fn load_manifest(root: &Path) -> Result<SnapshotManifest> {
     let p = snapshots_dir(root).join("manifest.json");
     let raw = fs::read_to_string(&p)
-        .with_context(|| format!("no snapshot manifest found at {}; run `flake-anything snapshot` first", p.display()))?;
+        .with_context(|| format!("no snapshot manifest found at {}; run `fixflaky snapshot` first", p.display()))?;
     Ok(serde_json::from_str(&raw)?)
 }
 

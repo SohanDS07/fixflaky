@@ -1,10 +1,10 @@
 {
-  "name": "flake-anything",
+  "name": "fixflaky",
   "version": "0.1.0",
   "description": "Zero-config, local-first flaky test reproducer and AI agent anti-cheat proof gate",
   "license": "MIT",
   "bin": {
-    "flake-anything": "bin/flake-anything.js"
+    "fixflaky": "bin/fixflaky.js"
   },
   "engines": {
     "node": ">=18"
@@ -21,7 +21,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything.git"
+    "url": "https://github.com/SohanDS07/fixflaky.git"
   },
-  "homepage": "https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything#readme"
+  "homepage": "https://github.com/SohanDS07/fixflaky#readme"
 }

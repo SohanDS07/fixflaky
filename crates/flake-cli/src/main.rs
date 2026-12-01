@@ -11,7 +11,7 @@ use std::process::ExitCode;
 
 #[derive(Parser)]
 #[command(
-    name = "flake-anything",
+    name = "fixflaky",
     version,
     about = "Zero-config, local-first flaky test reproducer and AI agent anti-cheat proof gate"
 )]
@@ -37,7 +37,7 @@ enum Commands {
         #[arg(last = true, required = true)]
         cmd: Vec<String>,
     },
-    /// Stress-reproduce a flaky test and write .flake-anything/state.json + TASK.md
+    /// Stress-reproduce a flaky test and write .fixflaky/state.json + TASK.md
     Reproduce {
         #[arg(long, default_value_t = 6)]
         workers: usize,
@@ -243,7 +243,7 @@ async fn run(cli: Cli) -> Result<ExitCode> {
                         for v in &g.violations {
                             eprintln!("  [REJECT] {}: {}", v.file, v.reason);
                         }
-                        eprintln!("Run `flake-anything undo` to restore the original test files.");
+                        eprintln!("Run `fixflaky undo` to restore the original test files.");
                     }
                     return Ok(ExitCode::from(2));
                 }

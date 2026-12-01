@@ -1,23 +1,23 @@
 ---
-name: flake-anything
+name: fixflaky
 description: Reproduce hidden flaky tests locally under stress and enforce the AST Anti-Cheat Proof Gate before accepting AI agent fixes.
 ---
 
-# `flake-anything` Agent Skill
+# `fixflaky` Agent Skill
 
-Use `flake-anything` whenever a test passes intermittently or fails in CI, before and after editing test or implementation code.
+Use `fixflaky` whenever a test passes intermittently or fails in CI, before and after editing test or implementation code.
 
 ## Mandatory Workflow
 
 1. **Reproduce under stress:**
    ```bash
-   flake-anything reproduce -- <test-command>
+   fixflaky reproduce -- <test-command>
    ```
-   Read `.flake-anything/TASK.md` for the failure trace and reproduction rate.
+   Read `.fixflaky/TASK.md` for the failure trace and reproduction rate.
 
 2. **Snapshot test files before editing:**
    ```bash
-   flake-anything snapshot <test-files...>
+   fixflaky snapshot <test-files...>
    ```
 
 3. **Fix the root cause** (race condition, hardcoded port, shared state, clock assumption).
@@ -27,16 +27,16 @@ Use `flake-anything` whenever a test passes intermittently or fails in CI, befor
 
 4. **Verify with the AST Anti-Cheat Proof Gate + 100 stressed runs:**
    ```bash
-   flake-anything verify -- <test-command>
+   fixflaky verify -- <test-command>
    ```
-   If rejected, run `flake-anything undo` to restore the snapshotted files and fix the root cause properly.
+   If rejected, run `fixflaky undo` to restore the snapshotted files and fix the root cause properly.
 
 5. **Generate PR summary card:**
    ```bash
-   flake-anything report --svg flake-report.svg
+   fixflaky report --svg flake-report.svg
    ```
 
-## MCP Tools (via `flake-anything mcp`)
+## MCP Tools (via `fixflaky mcp`)
 - `flake_reproduce`
 - `flake_snapshot`
 - `flake_verify`

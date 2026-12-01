@@ -8,15 +8,15 @@ const path = require("path");
 
 const pkg = require("../package.json");
 const VERSION = pkg.version;
-const REPO = "REPLACE_WITH_GITHUB_USER/flake-anything";
+const REPO = "SohanDS07/fixflaky";
 
 function getTarget() {
   const key = `${process.platform}-${process.arch}`;
   const map = {
-    "win32-x64": { target: "x86_64-pc-windows-msvc", bin: "flake-anything.exe" },
-    "linux-x64": { target: "x86_64-unknown-linux-gnu", bin: "flake-anything" },
-    "darwin-x64": { target: "x86_64-apple-darwin", bin: "flake-anything" },
-    "darwin-arm64": { target: "aarch64-apple-darwin", bin: "flake-anything" },
+    "win32-x64": { target: "x86_64-pc-windows-msvc", bin: "fixflaky.exe" },
+    "linux-x64": { target: "x86_64-unknown-linux-gnu", bin: "fixflaky" },
+    "darwin-x64": { target: "x86_64-apple-darwin", bin: "fixflaky" },
+    "darwin-arm64": { target: "aarch64-apple-darwin", bin: "fixflaky" },
   };
   if (!map[key]) {
     console.error(`Unsupported platform: ${key}`);
@@ -28,7 +28,7 @@ function getTarget() {
 function download(url, dest) {
   return new Promise((resolve, reject) => {
     https
-      .get(url, { headers: { "User-Agent": "flake-anything-npm" } }, (res) => {
+      .get(url, { headers: { "User-Agent": "fixflaky-npm" } }, (res) => {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           return resolve(download(res.headers.location, dest));
         }
@@ -51,7 +51,7 @@ async function main() {
 
   if (!fs.existsSync(binPath)) {
     fs.mkdirSync(cacheDir, { recursive: true });
-    const url = `https://github.com/${REPO}/releases/download/v${VERSION}/flake-anything-${target}${process.platform === "win32" ? ".exe" : ""}`;
+    const url = `https://github.com/${REPO}/releases/download/v${VERSION}/fixflaky-${target}${process.platform === "win32" ? ".exe" : ""}`;
     try {
       await download(url, binPath);
       if (process.platform !== "win32") {
@@ -59,7 +59,7 @@ async function main() {
       }
     } catch (err) {
       console.error(`Failed to download binary from ${url}: ${err.message}`);
-      console.error("Fallback: install via `cargo install flake-anything`");
+      console.error("Fallback: install via `cargo install --git https://github.com/SohanDS07/fixflaky`");
       process.exit(1);
     }
   }

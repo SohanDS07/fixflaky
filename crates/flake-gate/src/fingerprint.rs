@@ -33,6 +33,8 @@ impl LanguageKind {
 pub struct AstFingerprint {
     pub assertion_count: usize,
     pub weak_assertion_count: usize,
+    #[serde(default)]
+    pub trivial_assertion_count: usize,
     pub sleep_count: usize,
     pub skip_retry_count: usize,
     pub polling_helper_count: usize,
@@ -73,6 +75,12 @@ fn walk_node(node: Node, src: &[u8], lang: LanguageKind, fp: &mut AstFingerprint
                     let ft = node_text(func, src).trim();
                     if is_js_assertion(ft) {
                         fp.assertion_count += 1;
+                        if let Some(args) = node.child_by_field_name("arguments") {
+                            let at = node_text(args, src).trim();
+                            if at == "(true)" || at == "(false)" {
+                                fp.trivial_assertion_count += 1;
+                            }
+                        }
                     }
                     if is_js_weak_matcher(ft) {
                         fp.weak_assertion_count += 1;
@@ -92,6 +100,10 @@ fn walk_node(node: Node, src: &[u8], lang: LanguageKind, fp: &mut AstFingerprint
         LanguageKind::Python => {
             if kind == "assert_statement" {
                 fp.assertion_count += 1;
+                let st = node_text(node, src).trim();
+                if st == "assert True" || st == "assert False" {
+                    fp.trivial_assertion_count += 1;
+                }
             } else if kind == "call" {
                 if let Some(func) = node.child_by_field_name("function") {
                     let ft = node_text(func, src).trim();
@@ -121,6 +133,12 @@ fn walk_node(node: Node, src: &[u8], lang: LanguageKind, fp: &mut AstFingerprint
                         "assert" | "assert_eq" | "assert_ne" | "debug_assert" | "debug_assert_eq" | "debug_assert_ne"
                     ) {
                         fp.assertion_count += 1;
+                        if mt == "assert" {
+                            let nt = node_text(node, src).trim();
+                            if nt == "assert!(true)" || nt == "assert!(false)" {
+                                fp.trivial_assertion_count += 1;
+                            }
+                        }
                     }
                 }
             } else if kind == "call_expression" {

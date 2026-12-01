@@ -1,4 +1,5 @@
 /target
+.fixflaky/
 .flake-anything/
 _validation_spike/
 /flake-report.svg

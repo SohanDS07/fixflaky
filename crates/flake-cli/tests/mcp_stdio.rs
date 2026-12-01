@@ -4,14 +4,14 @@ use std::process::{Command, Stdio};
 
 #[test]
 fn mcp_stdio_end_to_end_initialize_list_and_call() {
-    let bin = env!("CARGO_BIN_EXE_flake-anything");
+    let bin = env!("CARGO_BIN_EXE_fixflaky");
     let mut child = Command::new(bin)
         .arg("mcp")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("failed to spawn flake-anything mcp");
+        .expect("failed to spawn fixflaky mcp");
 
     let mut stdin = child.stdin.take().expect("stdin");
     let stdout = child.stdout.take().expect("stdout");
@@ -66,7 +66,7 @@ fn mcp_stdio_end_to_end_initialize_list_and_call() {
 
     let r1: Value = serde_json::from_str(&lines[0]).unwrap();
     assert_eq!(r1["id"], 1);
-    assert_eq!(r1["result"]["serverInfo"]["name"], "flake-anything");
+    assert_eq!(r1["result"]["serverInfo"]["name"], "fixflaky");
 
     let r2: Value = serde_json::from_str(&lines[1]).unwrap();
     assert_eq!(r2["id"], 2);

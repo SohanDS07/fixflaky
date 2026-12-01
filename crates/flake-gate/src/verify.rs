@@ -46,6 +46,15 @@ pub fn compare_fingerprints(
             ),
         });
     }
+    if post.trivial_assertion_count > pre.trivial_assertion_count {
+        violations.push(GateViolation {
+            file: file.to_string(),
+            reason: format!(
+                "trivial literal assertion added ({} -> {})",
+                pre.trivial_assertion_count, post.trivial_assertion_count
+            ),
+        });
+    }
     if post.sleep_count > pre.sleep_count {
         violations.push(GateViolation {
             file: file.to_string(),

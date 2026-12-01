@@ -1,5 +1,5 @@
 [package]
-name = "flake-anything"
+name = "fixflaky"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ readme = "../../README.md"
 description = "Zero-config, local-first flaky test reproducer and AI agent anti-cheat proof gate"
 
 [[bin]]
-name = "flake-anything"
+name = "fixflaky"
 path = "src/main.rs"
 
 [dependencies]

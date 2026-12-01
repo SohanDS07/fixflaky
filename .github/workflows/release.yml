@@ -31,11 +31,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
-      - run: cargo build --release --bin flake-anything --target ${{ matrix.target }}
+      - run: cargo build --release --bin fixflaky --target ${{ matrix.target }}
       - name: Rename artifact
         shell: bash
         run: |
-          cp target/${{ matrix.target }}/release/flake-anything${{ matrix.ext }} flake-anything-${{ matrix.target }}${{ matrix.ext }}
+          cp target/${{ matrix.target }}/release/fixflaky${{ matrix.ext }} fixflaky-${{ matrix.target }}${{ matrix.ext }}
       - uses: softprops/action-gh-release@v2
         with:
-          files: flake-anything-${{ matrix.target }}${{ matrix.ext }}
+          files: fixflaky-${{ matrix.target }}${{ matrix.ext }}

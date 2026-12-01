@@ -56,7 +56,7 @@ pub fn render_markdown(state: &WorkspaceState) -> String {
     };
 
     format!(
-        "## `flake-anything` Verification Report\n\n\
+        "## `fixflaky` Verification Report\n\n\
          | Metric | Result |\n\
          | :--- | :--- |\n\
          | **Target** | `{cmd}` |\n\
@@ -73,7 +73,7 @@ pub fn render_svg(state: &WorkspaceState) -> String {
         .or(state.reproduced.as_ref())
         .or(state.baseline.as_ref())
         .map(|s| s.command.as_str())
-        .unwrap_or("flake-anything");
+        .unwrap_or("fixflaky");
 
     let before_str = match &state.reproduced {
         Some(r) => format!(
@@ -106,9 +106,9 @@ pub fn render_svg(state: &WorkspaceState) -> String {
     let before_escaped = xml_escape(&before_str);
 
     format!(
-        r##"<svg xmlns="http://www.w3.org/2000/svg" width="680" height="220" viewBox="0 0 680 220" role="img" aria-label="flake-anything verification card">
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="680" height="220" viewBox="0 0 680 220" role="img" aria-label="fixflaky verification card">
   <rect width="680" height="220" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="24" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">flake-anything</text>
+  <text x="24" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">fixflaky</text>
   <rect x="492" y="18" width="164" height="26" rx="13" fill="#1e293b" stroke="{gate_color}" stroke-width="1.2"/>
   <text x="574" y="35" text-anchor="middle" fill="{gate_color}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">{gate_str}</text>
   <text x="24" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$ {cmd_escaped}</text>

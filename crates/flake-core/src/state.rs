@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-pub const STATE_DIR: &str = ".flake-anything";
+pub const STATE_DIR: &str = ".fixflaky";
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct WorkspaceState {
@@ -49,11 +49,11 @@ pub fn write_agent_task(root: &Path, summary: &StressSummary) -> Result<PathBuf>
          - **Runner:** `{}`\n\
          - **Reproduced Failure Rate:** {:.1}% ({}/{} failed)\n\
          - **Time to First Reproduction:** {} ms\n\n\
-         ## Rules (Enforced by `flake-anything verify`)\n\
-         1. Run `flake-anything snapshot <test-files...>` before editing.\n\
+         ## Rules (Enforced by `fixflaky verify`)\n\
+         1. Run `fixflaky snapshot <test-files...>` before editing.\n\
          2. Fix the root cause (race condition, port collision, shared state, or clock assumption).\n\
          3. Do NOT delete/weaken assertions, add `sleep`/`setTimeout`, or add `skip`/`retry` wrappers — the AST Proof Gate will reject and revert them.\n\
-         4. Run `flake-anything verify -- {}` to prove the fix passes under stress.\n\n\
+         4. Run `fixflaky verify -- {}` to prove the fix passes under stress.\n\n\
          ## Sample Failure Output\n\n```text\n{}\n```\n",
         summary.command,
         summary.runner,

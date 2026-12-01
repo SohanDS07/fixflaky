@@ -64,7 +64,7 @@ pub async fn handle_request(req: &Value, root: &Path) -> Value {
                 "protocolVersion": "2024-11-05",
                 "capabilities": { "tools": {} },
                 "serverInfo": {
-                    "name": "flake-anything",
+                    "name": "fixflaky",
                     "version": env!("CARGO_PKG_VERSION")
                 }
             }
@@ -267,7 +267,7 @@ mod tests {
         let root = std::env::temp_dir();
         let init_req = json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {} });
         let init_resp = handle_request(&init_req, &root).await;
-        assert_eq!(init_resp["result"]["serverInfo"]["name"], "flake-anything");
+        assert_eq!(init_resp["result"]["serverInfo"]["name"], "fixflaky");
 
         let list_req = json!({ "jsonrpc": "2.0", "id": 2, "method": "tools/list" });
         let list_resp = handle_request(&list_req, &root).await;
