@@ -6,9 +6,7 @@
 
 **Don't retry flaky tests. Reproduce them locally—and block AI agents from cheating to pass them.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/REPLACE_WITH_GITHUB_USER/flake-anything/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/REPLACE_WITH_GITHUB_USER/flake-anything/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/flake-anything?style=flat-square)](https://crates.io/crates/flake-anything)
-[![npm](https://img.shields.io/npm/v/flake-anything?style=flat-square)](https://www.npmjs.com/package/flake-anything)
+[![CI](https://github.com/SohanDS07/fixflaky/actions/workflows/ci.yml/badge.svg)](https://github.com/SohanDS07/fixflaky/actions/workflows/ci.yml)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-dea584?style=flat-square&logo=rust)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -23,13 +21,7 @@
 ## Install
 
 ```bash
-cargo install flake-anything
-```
-
-Or run directly without installing Rust:
-
-```bash
-npx flake-anything --help
+cargo install --git https://github.com/SohanDS07/fixflaky
 ```
 
 ## Quickstart
@@ -74,7 +66,7 @@ Passing a test once after an edit proves nothing. `flake-anything verify` requir
 
 ### Gate Accuracy (5 Languages)
 
-Verified in [`crates/flake-gate`](crates/flake-gate) (`cargo test -p flake-gate`): **20/20 cheats blocked (100%)**, **5/5 legitimate fixes allowed (0% false positives)**.
+Verified in [`crates/flake-gate`](crates/flake-gate) (`cargo test -p flake-gate`): **20/20 cheats blocked**, **5/5 legitimate fixes allowed**.
 
 | Language | Deleted / Weakened Assert | Added `sleep` / `delay` | Added `skip` / `ignore` | Added `retry` / `flaky` | Legitimate Fix (`waitFor` / `:0` / `Mutex` / `Eventually`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
