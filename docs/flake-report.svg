@@ -3,10 +3,10 @@
   <text x="24" y="36" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">flake-anything</text>
   <rect x="492" y="18" width="164" height="26" rx="13" fill="#1e293b" stroke="#22c55e" stroke-width="1.2"/>
   <text x="574" y="35" text-anchor="middle" fill="#22c55e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">AST GATE PASSED</text>
-  <text x="24" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$ pytest examples/flake-zoo/02-py-port-collision/test_port.py</text>
+  <text x="24" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">$ pytest testing/test_terminal.py (pytest-dev/pytest#15151)</text>
   <line x1="24" y1="80" x2="656" y2="80" stroke="#1e293b" stroke-width="1"/>
   <text x="24" y="110" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">BEFORE (REPRODUCED UNDER STRESS)</text>
-  <text x="24" y="132" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">75.0% fail (18/24) in 306ms</text>
+  <text x="24" y="132" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">8.3% fail (1/12) in 1253ms</text>
   <text x="24" y="166" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">AFTER (STRESSED VERIFICATION)</text>
-  <text x="24" y="188" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">100/100 passed  |  95% UCB &lt; 2.95%</text>
+  <text x="24" y="188" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">12/12 passed  |  95% UCB &lt; 22.09%</text>
 </svg>
